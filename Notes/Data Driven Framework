@@ -1,0 +1,129 @@
+DATA DRIVEN FRAMEWORK
+=====================
+
+Base Page → File or Class → Page Object Model → Locators Maintain
+
+
+WHAT IS DATA DRIVEN FRAMEWORK?
+==============================
+
+Data Driven Framework (DDF) is a testing framework where test data is maintained outside the test scripts.
+
+The same test script can be executed with multiple sets of data.
+
+
+EXAMPLES OF DATA SOURCES:
+------------------------
+
+- JSON
+- Excel
+- CSV
+- Database
+
+Example:
+
+4 sets of data → Same test case executes multiple times.
+
+
+BENEFITS:
+---------
+
+1. Reusability
+2. Easy Maintenance
+3. Better Test Coverage
+4. Separation of Test Logic and Test Data
+5. Reduced Code Duplication
+
+
+REAL-TIME EXAMPLE
+=================
+
+LOGIN PAGE TESTING:
+
+Scenario 1:
+Username = Admin
+Password = admin123
+
+Scenario 2:
+Username = InvalidUser
+Password = admin123
+
+Scenario 3:
+Username = Admin
+Password = InvalidPassword
+
+The same script runs for all scenarios using external test data.
+
+
+PLAYWRIGHT DATA DRIVEN PROJECT STRUCTURE
+========================================
+
+Project
+│
+├── Base
+│   └── BasePage.js
+│
+├── Pages
+│   └── LoginPage.js
+│
+├── TestData
+│   ├── loginData.xlsx
+│   └── loginData.json
+│
+├── tests
+│   └── login.spec.js
+│
+├── package.json
+│
+└── config.json
+
+
+FOLDER EXPLANATION
+==================
+
+tests/ - Contains all test scripts.
+
+pages/ - Contains Page Object Model classes.
+         Stores locators and reusable methods.
+
+testData/ - Contains JSON, Excel, CSV test data.
+
+utils/ - Contains reusable utility functions.
+
+playwright.config.js - Playwright configuration settings.
+
+package.json - Project dependencies and scripts.
+
+
+DATA DRIVEN FLOW
+================
+
+Read Test Data
+    ↓
+Loop Through Data
+    ↓
+Launch Browser
+    ↓
+Open Application
+    ↓
+Pass Data to Page Object
+    ↓
+Perform Actions
+    ↓
+Validate Result
+    ↓
+Repeat for Next Data Set
+
+
+SAMPLE login.spec.js FLOW
+=========================
+
+1. Import Playwright test.
+2. Import LoginPage class.
+3. Read JSON data.
+4. Use forEach loop.
+5. Create dynamic test.
+6. Open URL.
+7. Create LoginPage object.
+8. Pass username and password.
+9. Click Login.

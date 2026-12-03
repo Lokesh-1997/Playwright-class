@@ -1,0 +1,216 @@
+CUCUMBER TOOL
+=============
+
+Cucumber is a tool to achieve BDD (Behaviour Driven Development) framework.
+
+Mocha, POM, Data Driven → TDD (Test Driven Development).
+
+Requirements will be written in plain English Language (Gherkin Language).
+
+Using this, even non-technical members can understand:
+- Which functionality is under test.
+- How we carry out that testing.
+
+
+CUCUMBER
+========
+
+1. INSTALL REQUIRED DEPENDENCIES
+--------------------------------
+
+Install Playwright and Cucumber:
+
+npm install playwright @cucumber/cucumber
+
+
+(Optional for reporting)
+
+npm install allure-commandline --save-dev
+
+
+2. CREATE PROJECT FOLDER STRUCTURE
+----------------------------------
+
+Folder Structure:
+
+ORANGEHRM_APR
+|
+├── .env           │   ← Stores secrets (USERNAME, PASSWORD, BROWSER)
+│
+├── package.json   │   ← Project info + scripts
+│
+├── cucumber.js    │   ← Cucumber configuration (step files, hooks, reports)
+│
+├── features/      │   ← English-like test instructions
+│   └── login.feature   │       ← Scenario: Login to Salesforce
+│
+├── features/step-definitions/   
+│   └── loginSteps.js   │       ← Maps feature steps → JavaScript actions (Execution Steps)
+│
+├── pages/
+│   └── loginPage.js    |       ← Page Object Model (selectors + actions)
+│
+├── support/
+│   └── hooks.js        │       ← Before/After hooks (browser setup/teardown + screenshots)
+│
+├── reports/            │   ← HTML report after test run
+│
+└── screenshots/        |    ← Screenshots on failure
+
+
+
+3. CREATE CONFIGURATION FILE
+----------------------------------
+
+Create file in root:
+cucumber.js
+
+Add below code:
+
+module.exports = {
+    default: {
+        require: [
+            'step-definitions/**/*.js',
+            'hooks/**/*.js'
+        ],
+        format: ['progress', 'html:reports/report.html'],
+        timeout: 60000
+    }
+};
+
+
+IN HOOKS
+========
+
+setDefaultTimeout(60000);
+
+
+GHERKIN KEYWORDS:
+=================
+
+1. FEATURE:
+   Feature defines the functionality which is under test.
+   (Like Test Scenario)
+
+   Example:
+   Feature: To validate Login functionality of Facebook application.
+
+
+2. SCENARIO:
+   In that particular functionality, what exact case
+   we are testing.
+   (Like a Test Case)
+
+   Examples:
+
+   Scenario: To validate login with invalid username
+             and invalid password.
+
+   Scenario: To validate login with empty username
+             and empty password.
+
+   Scenario: To validate valid username and valid password.
+
+
+3. GIVEN → Precondition
+
+
+4. WHEN → Action
+
+
+5. THEN → Post Condition
+
+
+6. AND → Extra or additional condition
+         (For When, Then or Given)
+
+
+7. BUT → Negative condition
+
+
+
+DIFFERENCE BETWEEN SCENARIO AND SCENARIO OUTLINE
+================================================
+
+1. SCENARIO
+-----------
+
+- Will be executed only once.
+- Used when we have a single set of test data.
+
+
+2. SCENARIO OUTLINE
+-------------------
+
+- Will always be accompanied by the Examples tag, where we can store bulk data.
+- Both positive and negative test case data can be stored.
+- The same scenario will get executed multiple times until all the data in the Examples table is covered.
+- Number of iterations is based on the number of sets of data we have in the Examples table.
+
+
+EXAMPLE:
+========
+
+Feature: OrangeHRM Login Functionality
+
+Scenario Outline: Login with multiple credentials
+
+Given user launches browser
+And user navigates to OrangeHRM login page
+When user enters username "<username>" and password "<password>"
+And user clicks login button
+Then user should see "<result>"
+
+
+Examples:
+
+| username | password  | result    |
+|----------|-----------|-----------|
+| Admin    | admin123  | Dashboard |
+| Admin    | wrong123  | Invalid   |
+| wrong    | admin123  | Invalid   |
+
+
+
+
+BACKGROUND
+==========
+
+Background: 1 Feature → Scenario 1, Scenario 2, Scenario 3
+
+- Background is a Gherkin keyword.
+- Common steps or preconditions present in all the scenarios can be mentioned under the Background keyword.
+- Background is common only for all the scenarios present in a particular feature file.
+
+
+DIFFERENCE BETWEEN HOOKS AND BACKGROUND
+======================================
+
+1. BACKGROUND
+-------------
+
+- Feature file level.
+- Will run before the execution of all the scenarios in a particular feature file.
+- Used to define predefined common steps.
+
+
+Example:
+
+Feature 1 → Scenario 1, Scenario 2 and Scenario 3 
+             ↓
+       Predefined common steps
+             ↓
+          Background
+
+Feature 2 → Scenario 1 and Scenario 2
+             ↓
+       Predefined common steps
+             ↓
+          Background
+
+
+2. HOOKS
+--------
+
+- @Before and @After annotations are maintained in a separate class.
+- Hooks are maintained in a separate class under the StepDefinition package.

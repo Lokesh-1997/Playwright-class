@@ -1,0 +1,31 @@
+    Feature: Login Functionality
+    Scenario: Login with valid credentials
+    Given User navigates to the login page
+    When User enters username "standard_user"
+    And User enters password "secret_sauce"
+    And User clicks on the login button
+    Then User should be redirected to the homepage
+    And User should see the products page
+    
+
+    //https://www.saucedemo.com/    
+
+
+    Feature: Amazon Product Search
+    Scenario: Search for a laptop on Amazon
+    Given User navigates to Amazon website
+    When User enters "Laptop" in the search box
+    And User clicks on the search button
+    Then User should see the search results
+    And Search results should contain "Laptop"
+
+    https://www.amazon.in/
+
+
+
+    
+    
+
+    create an Amazon Product Search Automation project using JavaScript and Playwright. Open Google Chrome, navigate to https://www.amazon.in/, search for a product such as Laptop, and extract the first 10 products' names, prices, ratings, reviews, and URLs. Validate that search results are displayed using Playwright assertions. Save the extracted information in JSON and CSV files, capture a screenshot, and generate an HTML execution report. Use reusable functions, async/await, reliable locators, dynamic waits, and proper error handling. Create the required project structure, install dependencies, execute the automation, fix errors, and provide execution instructions.
+
+

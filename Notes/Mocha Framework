@@ -1,0 +1,150 @@
+MOCHA FRAMEWORK
+==========================
+
+
+Create test case, execute, generate report.
+
+
+PROJECT STRUCTURE
+=================
+
+playwright-mocha-framework
+|
+|── node_modules
+|
+|── config
+|   |── config.js
+|
+|── pages
+|   |── LoginPage.js
+|   |── DashboardPage.js
+|
+|── tests
+|   |── login.test.js
+|   |── dashboard.test.js
+|
+|── utils
+|   |── browserSetup.js
+|   |── testData.js
+|
+|── reports
+|
+|── package.json
+|
+|── mocha.opts / .mocharc.json
+|
+|── README.md
+
+
+ADVANTAGES OF MOCHA FRAMEWORK
+=============================
+
+1. Clean test structure
+2. Reusable page objects
+3. Easy maintenance
+4. Supports reporting
+5. Supports hooks (before/after)
+
+
+METHODS
+=======
+
+describe()  → Test Suite (Group of Tests)
+
+it()        → Individual Test Case
+
+before()    → Executes before all test cases
+              inside the describe block (Before Suite).
+
+beforeEach() → Executes before each test case.
+
+after()     → Executes after all test cases
+               inside the describe block (After Suite).
+
+afterEach()  → Executes after each test case.
+
+
+EXAMPLE
+=======
+
+before(function() {
+    goto();
+});
+
+beforeEach(function() {
+    // Take screenshot
+});
+
+afterEach(function() {
+    // Take screenshot
+});
+
+it('Login Test', function() {
+    // Enter username
+    // Enter password
+    // Click Login
+});
+
+it('Page Title Test', function() {
+    // Verify page title
+});
+
+it('Page URL Test', function() {
+    // Verify page URL
+});
+
+after(function() {
+    closeBrowser();
+});
+
+
+
+EXECUTION FLOW
+==============
+
+before()
+   ↓
+beforeEach()
+   ↓
+it() → Test Case 1
+   ↓
+afterEach()
+   ↓
+beforeEach()
+   ↓
+it() → Test Case 2
+   ↓
+afterEach()
+   ↓
+after()
+
+Remember:
+- before() – Executes once before all test cases.
+- beforeEach() – Executes before every test case.
+- afterEach() – Executes after every test case.
+- after() – Executes once after all test cases
+
+
+
+THIS.TIMEOUT()
+===============
+
+- Used to increase or decrease the test timeout.
+- It does not wait. It only changes how long the test is allowed to run.
+- Mostly used in Mocha tests.
+- Prevents timeout errors for long-running tests.
+
+Example:
+this.timeout(60000);
+
+
+WAITFORTIMEOUT()
+================
+
+- Used to pause the execution for a fixed time.
+- It actually waits for the specified milliseconds.
+- Available in Playwright (page.waitForTimeout()).
+- Usually used for debugging or demo purposes.
+
+Example:
+await page.waitForTimeout(3000);
